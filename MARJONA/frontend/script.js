@@ -349,7 +349,17 @@ $$('.title').forEach(t => {
     hint.textContent = 'Это письмо только для тебя';
     const r = env.getBoundingClientRect();
     FX.burst(r.left + r.width / 2, r.top + r.height / 2, 24, { power: 6 });
-    setTimeout(() => after.classList.remove('hidden'), 1500);
+    // after the flap opens, lay the letter out as a readable sheet
+    setTimeout(() => {
+      const sheet = $('#letter-sheet');
+      sheet.innerHTML = $('#letter-body').innerHTML;
+      [...sheet.children].forEach((el, i) => el.style.setProperty('--i', i));
+      env.classList.add('gone');
+      $('.envelope-wrap').classList.add('read');
+      sheet.classList.remove('hidden');
+      hint.textContent = 'Это письмо только для тебя';
+    }, 1500);
+    setTimeout(() => after.classList.remove('hidden'), 4200);
   });
 })();
 
